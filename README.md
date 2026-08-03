@@ -12,6 +12,8 @@ For development: `./dev.sh`.
 
 For production: `./prod.sh PORT`
 
+If you want to serve the app behind a unix domain socket, you need to invoke `uvicorn` yourself: `uv run uvicorn main:app --uds /run/pydnsbl-api.sock`.
+
 Those scripts expect [uv](https://github.com/astral-sh/uv) to be setup. It's possible to run this project
 without uv but this is undocumented and unsupported.
 
@@ -51,7 +53,7 @@ Those TODO items are just ideas, they may or may not be implemented. PRs are wel
 
 - [ ] nice HTML status page
 - [ ] possibility to open up the service (serve domains outside of `domains` config key)
-- [ ] serve behind a socket
+- [x] serve behind a socket
 - [ ] add time information to the API responses
 - [ ] support running in a sub-directory (baseURL)
 - [ ] study what happens when pydnsbl fails (exception? error result?) and don't cache
