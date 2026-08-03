@@ -17,6 +17,8 @@ without uv but this is undocumented and unsupported.
 
 ## Config
 
+The config file needs to be `pydnsbl-api.toml`, either in the current working directory or in `/etc/pydnsbl-api/`.
+
 Example config file:
 
 ```
@@ -47,12 +49,12 @@ However, not all errors are currently caught. The following endpoints are availa
 
 Those TODO items are just ideas, they may or may not be implemented. PRs are welcome.
 
-- nice HTML status page
-- possibility to open up the service (serve domains outside of `domains` config key)
-- serve behind a socket
-- add time information to the API responses
-- support running in a sub-directory (baseURL)
-- study what happens when pydnsbl fails (exception? error result?) and don't cache
+- [ ] nice HTML status page
+- [ ] possibility to open up the service (serve domains outside of `domains` config key)
+- [ ] serve behind a socket
+- [ ] add time information to the API responses
+- [ ] support running in a sub-directory (baseURL)
+- [ ] study what happens when pydnsbl fails (exception? error result?) and don't cache
   those failures; it looks like it would just append to `failed_providers` and
   not fail the entire function, but maybe not
 

@@ -2,13 +2,34 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 import asyncio
 from cachetools import cached, TTLCache
+from pathlib import Path
 import pydnsbl
 import logging
 import sys
 import tomllib
+from typing import List
 
-with open("config.toml", "rb") as file:
-    cfg = tomllib.load(file)
+configFiles = [
+    Path("pydnsbl-api.toml"),
+    Path("/etc/pydnsbl-api/pydnsbl-api.toml"),
+]
+
+
+def loadConfig(files: List[Path]) -> dict:
+    cfg = None
+    for path in files:
+        if path.is_file():
+            with open(path, "rb") as file:
+                cfg = tomllib.load(file)
+                return cfg
+    if cfg is None:
+        print(
+            "ERROR: Configuration file pydnsbl-api.toml not found in current directory or /etc/pydnsbl-api/"
+        )
+        sys.exit(1)
+
+
+cfg = loadConfig(configFiles)
 
 if "loglevel" in cfg.keys():
     val = cfg["loglevel"]
@@ -81,9 +102,10 @@ def read_item(domain: str):
     content = {"error": "", "result": get_dnsbl_domain(domain)}
     return JSONResponse(content=content, status_code=200)
 
+
 @app.get("/api/v1/status")
 def read_item():
-    domains = { domain: get_dnsbl_domain(domain) for domain in cfg["domains"] }
+    domains = {domain: get_dnsbl_domain(domain) for domain in cfg["domains"]}
     blacklisted = False
     for domain, domain_res in domains.items():
         if domain_res["blacklisted"]:
