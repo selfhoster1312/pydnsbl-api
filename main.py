@@ -9,6 +9,8 @@ import sys
 import tomllib
 from typing import List
 
+VERSION = "0.1"
+
 configFiles = [
     Path("pydnsbl-api.toml"),
     Path("/etc/pydnsbl-api/pydnsbl-api.toml"),
@@ -97,9 +99,9 @@ def read_root():
 def read_item(domain: str):
     if domain not in cfg["domains"]:
         error = str(f"Domain not found in config: {domain}")
-        content = {"error": error, "result": {}}
+        content = {"pydnsbl-api": VERSION, "error": error, "result": {}}
         return JSONResponse(content=content, status_code=404)
-    content = {"error": "", "result": get_dnsbl_domain(domain)}
+    content = {"pydnsbl-api": VERSION, "error": "", "result": get_dnsbl_domain(domain)}
     return JSONResponse(content=content, status_code=200)
 
 
@@ -112,6 +114,7 @@ def read_item():
             blacklisted = True
             break
     content = {
+        "pydnsbl-api": VERSION,
         "blacklisted": blacklisted,
         "domains": domains,
     }
